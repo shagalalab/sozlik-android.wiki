@@ -1,0 +1,5 @@
+**sozlik-android** ushin to'mendegi bibliotekalar paydalaniladi:
+
+* [ButterKnife](http://jakewharton.github.io/butterknife/) - bul biblioteka arqali View'lar menen islesiw an'satlasadi, yag'niy findViewById() metodinan paydalanip otiriwg'a mu'ta'jlik qalmaydi.
+* [Room](https://developer.android.com/topic/libraries/architecture/room.html) - androidta Sqlite mag'liwmatlar bazasi platformanin' o'zine qosilg'an, yag'niy onin' o'zi menen islesiw ushin qosimsha biblioteka kerek emes. Biraq bul dim qolaysiz qiling'an, ko'p kerek emes qosimsha kod jaziwg'a tuwri keledi. Google'din' o'zi bul mashqalani ta'n alip jaqinda Room bibliotekasin shig'ardi. Bul biblioteka Object-relational mapping (ORM) texnikasina tiykarlang'an, yag'niy mag'liwmatlar bazasindag'i kesteler Javadag'i obyektlerge "aylandiriladi", sonda kestelerdegi mag'liwmatlardi qa'dimgi obyekt sipatinda paydalansa boladi.
+* [jUnit](https://junit.org/junit4/) ha'm [Mockito](http://site.mockito.org/) - unit testler jaziw ushin
