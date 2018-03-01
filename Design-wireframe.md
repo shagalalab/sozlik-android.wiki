@@ -1,6 +1,7 @@
 Tómende qoldan soǵılǵan ekranlardiń dizaynı.
 
 Házirgi reje boyınsha (keleshekte ózgeriwi múmkin) tómendegi ekranlar boladi:
+1. **SplashActivity** - birinshi márte qosılg'anda sózlikti inicializaciya qıladi, basqa waqıtları MainActivity'ge ótedi (tómende sızılmada qalıp ketken)
 1. **MainActivity** - bas ekran, óz náwbetinde tómendegi fragmentlerdi óz ishine aladı:
     * _DictionaryFragment_ - bas fragment, sóz usı bette izlenedi
     * _FavouritesFragment_ - saylandilar beti
