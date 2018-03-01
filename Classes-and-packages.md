@@ -1,5 +1,9 @@
 Proekt feature (funkcional) tárepten package'lerge bólinedi, hár biriniń ishinde soǵan baylanıslı fayllar jaylasadı:
 
+- splash
+  - SplashActivity -> R.layout.activity_splash
+  - SplashView (interface)
+  - SplashPresenter
 - main
   - MainActivity -> R.layout.activity_main
   - MainPresenter
@@ -30,4 +34,7 @@ Proekt feature (funkcional) tárepten package'lerge bólinedi, hár biriniń ish
   - SozlikRepository (interface)
   - SozlikDbRepository
   - SozlikEntry (POJO)
+  - SharedPrefManager
+- util
+  - Constants
 - SozlikApplication (kerek bolıw bolmawı ele belgisiz)
