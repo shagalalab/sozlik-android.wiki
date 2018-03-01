@@ -1,0 +1,33 @@
+Proekt feature (funkcional) tárepten package'lerge bólinedi, hár biriniń ishinde soǵan baylanıslı fayllar jaylasadı:
+
+- main
+  - MainActivity -> R.layout.activity_main
+  - MainPresenter
+- dictionary
+  - DictionaryFragment -> R.layout.fragment_dictionary
+  - DictionaryView (interface)
+  - DictionaryPresenter
+  - DictionaryAdapter -> R.layout.item_search_result
+- favourites
+  - FavouritesFragment -> R.layout.fragment_favourites
+  - FavouritesView (interface)
+  - FavouritesPresenter
+  - FavouritesAdapter -> R.layout.item_favourites
+- history
+  - HistoryFragment -> R.layout.fragment_history
+  - HistoryView (interface)
+  - HistoryPresenter
+  - HistoryAdapter -> R.layout.item_history
+- translation
+  - TranslationActivity -> R.layout.activity_translation
+  - TranslationView
+  - TranslationPresenter
+- settings
+  - SettingsActivity -> R.layout.activity_settings
+- about
+  - AboutActivity -> R.layout.activity_about
+- model
+  - SozlikRepository (interface)
+  - SozlikDbRepository
+  - SozlikEntry (POJO)
+- SozlikApplication (kerek bolıw bolmawı ele belgisiz)
