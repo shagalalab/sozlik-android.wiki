@@ -18,7 +18,7 @@ git push
 ```
 Tapsırmanı kishi bóleklerge bóliwden maqset, birinshiden tapsirma qalay islenip atırǵanın kóriwge boladı, ekinshiden `code review` waqtında ádewir azaytadı
 
-5. Hár bir push qiliwdan aldin, [checkstyle](https://github.com/shagalalab/sozlik-android/wiki/Checkstyle) menen tekserip koriń, ol jerde qáte bolmasa ǵana `push` qılıń, sebebi `checkstyle`da qáteler bolsa báribir [Travis](https://github.com/shagalalab/sozlik-android/wiki/Travis-CI)ten ótpeydi.
+5. Hár bir push qiliwdan aldin, `gradlew check` komandası (bul óz náwbetinde barlıq sazlanǵan [statikalıq analiz ásbaplardı](https://github.com/shagalalab/sozlik-android/wiki/Static-analysis-tools) júkleydi) menen tekserip koriń, ol jerde qáte bolmasa ǵana `push` qılıń, sebebi `gradlew check`ta qáteler bolsa báribir [Travis](https://github.com/shagalalab/sozlik-android/wiki/Travis-CI)ten ótpeydi.
 
 6. Tapsırmańızdı bolıp, hámme kodińızdı `push` qılǵannan keyin [Travis](https://travis-ci.org/shagalalab/sozlik-android)te jasıl shıra kórsetse, onda Pull Request jaratıwıńız kerek boladı. Onıń ushın [Pull Requests](https://github.com/shagalalab/sozlik-android/pulls) bólimine ótiń hám `New Pull Request` knopkasın basıń. Taza ekranda `base`ke `master` shaqasın kórsetesiz, al `compare` degenge siziń ózińizdıń shaqańızdı, onnan keyin `Create pull request` knopkasın basamız. Sonnan keyin oń jaqta `Reviewer` retinde ózińizden basqa hámmeni qosıń.
 
