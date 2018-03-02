@@ -24,4 +24,4 @@ Usınday keri hádiyseleriń aldın alıw ushın bul proektte SAT ornatıldı. S
 * [PMD](https://pmd.github.io/)
 * [Lint](https://developer.android.com/studio/write/lint.html)
 
-Endi bul proektte joqarıdaǵı ásbaplar járdeminde hámme qáteler aldınnan tabıladı, bul óz náwbetinde siziń taza hám durıs kod jazıw qábiletińizdide asıradı.
+Álbette, bul ásbaplar menen endi 100% qátesiz kod jazamız dep bolmaydı, sebebi bular tek tildiń sintaksisine baylanıslı bolǵan qátelerdi tabadı, al baǵdarlamańızǵa tiyisli bolǵan logikalıq qáteni taba almawı múmkin. Biraq, sondada bunıń úlken járdemi bar hám bul óz náwbetinde siziń taza hám durıs kod jazıw qábiletińizdide asıradı.
