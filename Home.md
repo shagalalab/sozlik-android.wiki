@@ -1,8 +1,11 @@
-## sozlik-android wiki'ine xosh keldin'iz!
+## sozlik-android wiki'ine xosh keldińiz!
 
-Bul wiki sozlik-android proektiniń basqa ag'zalari menen mag'liwmatlar almasiw ushin qollaniladi.
+Bul wiki sozlik-android proektiniń basqa aǵzalari menen maǵlıwmatlar almasıw ushın qollanıladı.
 
+* Feature ústinde islewdiń [izbe-izligi](https://github.com/shagalalab/sozlik-android/wiki/Workflow)
 * [Ekranlar dizaynı](https://github.com/shagalalab/sozlik-android/wiki/Design-wireframe)
 * [Package hám fayllardıń](https://github.com/shagalalab/sozlik-android/wiki/Classes-and-packages) jaylasıwı
 * Arxitektura (tayarlanbaqta)
 * Proektte qollanılatuǵın [kitapxanalar](https://github.com/shagalalab/sozlik-android/wiki/Paydalanilatugin-kitapxanalar)
+* [Checkstyle](https://github.com/shagalalab/sozlik-android/wiki/Checkstyle) járdeminde kodtaǵı potencial qátelerdi tabamız
+* [Travis](https://github.com/shagalalab/sozlik-android/wiki/Travis-CI) bul bizlerdiń proektti avtomat tárizde build qılıwǵa járdem beretuǵın ásbap
