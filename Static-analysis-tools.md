@@ -4,7 +4,7 @@
 for(int i=0;i<3; i++ )
    Log.d("test", "i = " + i);
 ```
-Ulıwma alǵanda, bul kodta kompilyator kózi menen qarasaq hesh qanday qáte joq. Biraq jaqsılap itibar bergen bolsańız, bul jerde kózge kóriner-kórinbes mayda kritikal bolmaǵan qáteler bar. Máselen, **checkstyle** degen SAT mınanday qátelerdi tapqan:
+Ulıwma alǵanda, bul kodta kompilyator kózi menen qarasaq hesh qanday qáte joq. Biraq jaqsılap itibar bergen bolsańız, bul jerde kózge kóriner-kórinbes mayda kritikalı bolmaǵan qáteler bar. Máselen, **checkstyle** degen SAT mınanday qátelerdi tapqan:
 
 ![checkstyle-error](https://user-images.githubusercontent.com/8268042/36895222-4945a1d8-1e62-11e8-9d43-840bdd22d40c.png)
 
