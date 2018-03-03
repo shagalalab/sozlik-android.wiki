@@ -1,5 +1,5 @@
-**sozlik-android** ushin to'mendegi kitapxanalar paydalaniladi:
+**sozlik-android** ushın tómendegi kitapxanalar paydalanıladı:
 
-* [ButterKnife](http://jakewharton.github.io/butterknife/) - bul biblioteka arqali View'lar menen islesiw an'satlasadi, yag'niy findViewById() metodinan paydalanip otiriwg'a mu'ta'jlik qalmaydi.
-* [Room](https://developer.android.com/topic/libraries/architecture/room.html) - androidta Sqlite mag'liwmatlar bazasi platformanin' o'zine qosilg'an, yag'niy onin' o'zi menen islesiw ushin qosimsha biblioteka kerek emes. Biraq bul dim qolaysiz qiling'an, ko'p kerek emes qosimsha kod jaziwg'a tuwri keledi. Google'din' o'zi bul mashqalani ta'n alip jaqinda Room bibliotekasin shig'ardi. Bul biblioteka Object-relational mapping (ORM) texnikasina tiykarlang'an, yag'niy mag'liwmatlar bazasindag'i kesteler Javadag'i obyektlerge "aylandiriladi", sonda kestelerdegi mag'liwmatlardi qa'dimgi obyekt sipatinda paydalansa boladi.
-* [jUnit](https://junit.org/junit4/) ha'm [Mockito](http://site.mockito.org/) - unit testler jaziw ushin
+* [ButterKnife](http://jakewharton.github.io/butterknife/) - bul kitapxana arqalı View'lar menen islesiw ańsatlasadı, yaǵnıy findViewById() metodınan paydalanıp otırıwǵa mútájlik qalmaydı.
+* [Room](https://developer.android.com/topic/libraries/architecture/room.html) - androidta Sqlite maǵlıwmatlar bazası platformanıń ózine qosılǵan, yaǵnıy onıń ózi menen islesiw ushın qosımsha kitapxana kerek emes. Biraq bul dım qolaysız qılınǵan, kóp kerek emes qosımsha kod jazıwǵa tuwrı keledi. Google'diń ózi bul mashqalanı tán alıp jaqında Room kitapxanasın shıǵardı. Bul kitapxana Object-relational mapping (ORM) texnikasına tiykarlanǵan, yaǵnıy maǵlıwmatlar bazasındaǵı kesteler Javadaǵı obyektlerge "aylandırıladı", sonda kestelerdegi maǵlıwmatlardı qádimgi obyekt sıpatında paydalansa boladı.
+* [jUnit](https://junit.org/junit4/) hám [Mockito](http://site.mockito.org/) - unit testler jazıw ushın
