@@ -33,7 +33,7 @@ Proekt feature (funkcional) tárepten package'lerge bólinedi, hár biriniń ish
 - model
   - SozlikRepository (interface)
   - SozlikDbRepository
-  - SozlikEntry (POJO)
+  - [SozlikEntry](https://github.com/shagalalab/sozlik-android/wiki/DB-model) (POJO)
   - SharedPrefManager
 - util
   - Constants
