@@ -46,6 +46,14 @@ Bul `PersonTest` klassı ápiwayı java klass esaplanadı, yaǵnıy basqa klassl
 
 `testPersonName` metodınıń islewine kelsek, basta `Person` klassınıń obyektin jaratamız. Onnan keyin `assertEquals` hám `assertNotEquals` metodları arqalı nátiyjelerdi tekseremiz. `assertEquals` metodına eki parametr qabıl etedi hám ol ekewinińde teń ekenligin tekseredi. Eger ekewi bir bolsa, sınaqtan ótken esaplanadı hám dawam eteberedi, eger teń bolmasa onda test sol jerde toqtatılıp, qáte kórsetiledi. `assertNotEquals` bolsa `assertEquals`tiń qarama-qarsısı esaplanadı, yaǵnıy eki berilgen obyekt teń emesligin tekseredi. Itibar bergen bolsańız, `assertEquals` metodı arqali biz `Person` klassındaǵı `getDisplayName` metodınıń durıs islep turǵanın teksermektemiz. `assertEquals`tiń birinshi parametri esabında biz kútken nátiyjeni beremiz, yaǵnıy biz `getDisplayName` metodı bizge "User Passwordovich" degen juwap qaytarıwın kútpektemiz, al ekinshi parametr esabında real metodtıń qaytarıp atırǵan juwabı. `assertNotEquals` bul jerde mısal retinde qosıp kettik, onıń islew principleri hám parametrleri `assertEquals` penen birdey, tek bir ózgeshiligi teń emesligin tekseredi.
 
+Eger joqarıdaǵı qatardı `assertEquals("User, Passwordovich", person.getDisplayName());` dep ózgertkenimizde, tómendegi qáte shıǵadı:
+```
+org.junit.ComparisonFailure: 
+Expected :User, Passwordovich
+Actual   :User Passwordovich
+```
+Artıqsha komentariy bul jerde shárt emes shıǵar.
+
 `assertEquals` penen `assertNotEquals` bul `assert` penen baslanatuǵın metodlardıń tek eki variantı, onnan basqa hár qıylı situaciyalardı esapqa alǵan halda, JUnit baǵdaralamashıları tómendegi metodlardıda qosqan:
 * `assertArrayEquals`, massivlerdi salıstıradı
 * `assertTrue`, bul `assertEquals(true, realValue)` menen bir, yaǵnıy tek `assertTrue(realValue)` deymiz
