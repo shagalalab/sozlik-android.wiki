@@ -36,4 +36,52 @@ boolean save() {
     }
 }
 ```
-Bilemen, dım uzın metod bolıp ketti, biraq eger qosımsha kitapxanalardan paydalanılmasa, Java'nıń ózinde usınday kóp kod jazıw kerek tarmaq baylanısı ushın. Bul metod berilgen URL adreske POST túrindegi baylanıs jasaydı. 
+Bilemen, dım uzın metod bolıp ketti, biraq eger qosımsha kitapxanalardan paydalanılmasa, Java'nıń ózinde usınday kóp kod jazıw kerek tarmaq baylanısı ushın. Bul metod berilgen URL adreske POST túrindegi baylanıs jasaydı. Bul metod `boolean` qaytaradı, eger Person obyektimizdi tabıslı saqlay alsaq `true`, keri jaǵdayda `false`.
+
+Endi usı metodqa unit test jazıw haqqında oylap kóreyik, yaǵnıy test jazıw processinde qanday mashqalalarǵa tuwrı keliwimiz múmkin. 
+
+Birinshi kózge túsetuǵın nárse, tarmaq penen islesetuǵın háreketler biraz waqıt aladı, bul bolsa unit testler tez bolıwı kerek degen qaǵıydaǵa qarsı keledi. Bálkim siz aytıwıńız múmkin, tarmaqqa soraw jiberip juwabın alıwǵa asıp ketse 2-3 sekund ketpeyme, bul uzaq waqıt emesqo dep. Eger siziń baǵdarlamańızda tek ǵana usı jalǵız bir test bar bolsa, onda durıs, biraq ádette proekttiń quramalalılıǵına qarap, júzlegen testler jazılǵan bolıwı múmkin. Bul waqıtta hár bir 2-3 sekund úlken rol oynaydı, sebebi soǵan qarap test ya tez ya áste júkleniwi múmkin.
+
+Ekinshi mashqala, bul jerde `Singe Responsibility` principi buzılıp atır. Nege deseńiz `Person` klassınıń wazıypası tek adam obyektin jaratıw, yaǵnıy onıń atı, familiyası, jası hám soǵan usaǵan maǵlıwmatlardı jıynap saqlaw. Bul obyektti tarmaq arqalı serverge saqlaw ushın basqa obyekt juwapker bolıwı kerek, sebebi tarmaq penen islesiw bul ulıwma basqa tema, ol bul jerde `Person` klassınıń juwapkershiligi bolmawı kerek.
+
+Usı mashqalalardı esapqa alıp, biz `Person` klassındaǵı tarmaq penen isleytuǵın funkciyasın bólek klassqa alıp shıǵamız hám ol tómendegidey kóriniske iye boladı:
+```java
+import java.io.BufferedReader;
+import java.io.DataOutputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+
+class NetworkClient {
+    
+    HashMap<Integer, String> sendPostRequest(String url, String urlParameters) {
+        HashMap<Integer, String> result = new HashMap<>();
+        try {
+            URL obj = new URL(url);
+            HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+            con.setRequestMethod("POST");
+            con.setDoOutput(true);
+            
+            DataOutputStream wr = new DataOutputStream(con.getOutputStream());
+            wr.writeBytes(urlParameters);
+            wr.flush();
+            wr.close();
+            
+            BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream()));
+            String inputLine;
+            StringBuilder response = new StringBuilder();
+            
+            while ((inputLine = in.readLine()) != null) {
+                response.append(inputLine);
+            }
+            in.close();
+            result.put(con.getResponseCode(), response.toString());
+            return result;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return result;
+        }
+    }
+}
+```
