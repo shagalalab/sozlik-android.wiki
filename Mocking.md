@@ -42,7 +42,7 @@ Endi usı metodqa unit test jazıw haqqında oylap kóreyik, yaǵnıy test jazı
 
 Birinshi kózge túsetuǵın nárse, tarmaq penen islesetuǵın háreketler biraz waqıt aladı, bul bolsa unit testler tez bolıwı kerek degen qaǵıydaǵa qarsı keledi. Bálkim siz aytıwıńız múmkin, tarmaqqa soraw jiberip juwabın alıwǵa asıp ketse 2-3 sekund ketpeyme, bul uzaq waqıt emesqo dep. Eger siziń baǵdarlamańızda tek ǵana usı jalǵız bir test bar bolsa, onda durıs, biraq ádette proekttiń quramalalılıǵına qarap, júzlegen testler jazılǵan bolıwı múmkin. Bul waqıtta hár bir 2-3 sekund úlken rol oynaydı, sebebi soǵan qarap test ya tez ya áste júkleniwi múmkin.
 
-Ekinshi mashqala, bul jerde `Singe Responsibility` principi buzılıp atır. Nege deseńiz `Person` klassınıń wazıypası tek adam obyektin jaratıw, yaǵnıy onıń atı, familiyası, jası hám soǵan usaǵan maǵlıwmatlardı jıynap saqlaw. Bul obyektti tarmaq arqalı serverge saqlaw ushın basqa obyekt juwapker bolıwı kerek, sebebi tarmaq penen islesiw bul ulıwma basqa tema, ol bul jerde `Person` klassınıń juwapkershiligi bolmawı kerek.
+Ekinshi mashqala, bul jerde `Single Responsibility` principi buzılıp atır. Nege deseńiz `Person` klassınıń wazıypası tek adam obyektin jaratıw, yaǵnıy onıń atı, familiyası, jası hám soǵan usaǵan maǵlıwmatlardı jıynap saqlaw. Bul obyektti tarmaq arqalı serverge saqlaw ushın basqa obyekt juwapker bolıwı kerek, sebebi tarmaq penen islesiw bul ulıwma basqa tema, ol bul jerde `Person` klassınıń juwapkershiligi bolmawı kerek.
 
 Usı mashqalalardı esapqa alıp, biz `Person` klassındaǵı tarmaq penen isleytuǵın funkciyasın bólek klassqa alıp shıǵamız hám ol tómendegidey kóriniske iye boladı:
 ```java
@@ -82,6 +82,52 @@ class NetworkClient {
             e.printStackTrace();
             return result;
         }
+    }
+}
+```
+
+Endi `Person` klassınıń `save()` metodı tómendegi kóriniske iye boladı:
+```java
+boolean save() {
+    String url = "http://www.mocky.io/v2/5aa324543100004e0026e1e7";
+    String parameters = "first_name=" + firstName + "&last_name=" + lastName;
+    
+    NetworkClient client = new NetworkClient();
+    HashMap<Integer, String> result = client.sendPostRequest(url, parameters);
+    int responseCode = (int) result.keySet().toArray()[0];
+    return responseCode == 200 && result.get(responseCode).contains("success");
+}
+```
+Endi aldınǵıǵa salıstırǵanda ádewir jaqsılandı, tarmaq penen islewshi metod bólek klassqa kóshirildi hám endigiden bılay `Person` klassı tarmaq penen baylanıs jasaw wazıypasınan qutıldı! 
+
+Joqarıda aytılǵan `Single Responsibility` principine bul klassımız endi juwap beredi, biraq `save` metodın test qılamız desek ele uzaq waqıt aladı, sebebi tarmaq penen baylanısqa waqıt ketedi. Bılayınsha alıp qarasaq, bizler `Person` klassında tarmaq penen baylanıstı tekseriwimiz kerek emes, sebebi tarmaq penen islesiw ushın bólek klass jazılǵan hám kerek bolsa sol klasstıń ózine testler jazılıwı kerek. Bul klassta bizler tarmaq penen islewshi klass kútilgendey islewi kerek dep qabıl qılıwımız kerek, onıń durıs islemewi `Person` klassınıń ayıbı emes, al sol tarmaq penen islewshi klasstıń ayıbı boladı.
+
+Endigi soraw, sol tarmaq penen islewshi klasstıń eki túrli variantı bolsa qalay bolar edi, birinshisi, haqıyqıy, ırastanda tarmaq penen baylanısadı, al ekinshisi tek test ushın paydalanıladı. Test variantı tez isleytuǵın qılamız, ol tarmaq penen baylanıspaydı, tek sonı simulyaciya qıladı. Bul nárse aldınnan belgili mashqala hám onı baǵdarlamalastırıw dúnyasında tabıslı sheshilgen desek aljaspaymız.
+
+`Dependency injection (DI)` principi bul jerde bizge járdem beredi. Bul principke qısqa táriyp beretuǵın bolsaq, ol klasslarǵa kerekli bolǵan obyektlerdi sırttan beriwdı úgitleydi, máselen klass konstruktor arqalı (konstruktor arqalı ilajı bolmasa onda bólek metod arqalıda boladı). Bizlerdiń mısalımızda, `save` metodında `NetworkClient` obyektin metodtıń ózinde jaratılıp atır. Bul `DI` boyınsha durıs emes, sebebi bul jerde `Person` klassı `NetworkClient` klassına ǵárezli bolıp qalıp atır. Onıń ornına biz bul obyektti jaratıp, tayar túrinde konstruktor arqalı bergenimiz maqul. Sonda biziń Person klassımız tómendegi kóriniske iye boladı:
+```java
+class Person {
+    private String firstName;
+    private String lastName;
+    private NetworkClient client;
+    
+    Person(String firstName, String lastName, NetworkClient client) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.client = client;
+    }
+    
+    String getDisplayName() {
+        return firstName + " " + lastName;
+    }
+    
+    boolean save() {
+        String url = "http://www.mocky.io/v2/5aa324543100004e0026e1e7";
+        String parameters = "first_name=" + firstName + "&last_name=" + lastName;
+        
+        HashMap<Integer, String> result = client.sendPostRequest(url, parameters);
+        int responseCode = (int) result.keySet().toArray()[0];
+        return responseCode == 200 && result.get(responseCode).contains("success");
     }
 }
 ```
