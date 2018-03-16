@@ -131,3 +131,54 @@ class Person {
     }
 }
 ```
+
+Endi ádewir jaqsılandı, `NetworkClient` konstruktor arqalı beriledi, yaǵnıy klasstıń islewi ushın kerekli bolǵan barlıq obyektler "sırttan" berilmekte. Biraq elege shekem biz `NetworkClient`tiń aniq bir implementaciyasına qaramlı bolıp atırmız. Keleshekte tarmaq penen islewshi klassımız ózgeretuǵın bolsa, onda oǵan qaramlı klasslardıń barlıǵı ózgeriwi kerek boladı, al bul bolsa qálemegen hádiyse. Sonıń ushın ilajı barınsha biz `NetworkClient`ti ulıwmalastırıwımız kerek boladı. Javada bul maqset ushın `interface`ler bar, interfeys bul kontrakt yamasa kelisim rolin atqaradı. Yaǵnıy, bir interfeys jaratamız hám sol interfeyste kórsetilgen shártlerdi bejeremen degen klass onı `implement` qıladı. Sol ushın biz bólek interfeys jaratamız hám onı `NetworkInterface` dep qoyayıq:
+```java
+interface NetworkInterface {
+    HashMap<Integer, String> sendPostRequest(String url, String urlParameters);
+}
+```
+Endi biziń `NetworkClient`imizdi usı interfeystiń kontraktın bejeretuǵın qılamız, sonda tómendegishe variantqa ózgeredi:
+```java
+class NetworkClient implements NetworkInterface {
+    
+    @Override
+    public HashMap<Integer, String> sendPostRequest(String url, String urlParameters) {
+        ... // metodtıń ishki kórinisi ózgermedi
+    }
+}
+```
+Bul jerde ózgerislerden `implements NetworkInterface` hám `@Override` annotaciyası qosıldı. Bir qarastan bul ápiwayı ózgeris, biraq ádewir qolaylıqlarǵa alıp keledi. Endi bizlerdiń `NetworkClient`ımız `NetworkInterface`ti "implement" qılǵanı ushın, `Person` klassın tómendegishe ózgertiwge boladı:
+```java
+class Person {
+    private String firstName;
+    private String lastName;
+    private NetworkInterface client;
+    
+    Person(String firstName, String lastName, NetworkInterface client) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.client = client;
+    }
+
+    ... // basqa metodlar ózgerissiz
+}
+```
+Bul jerde biz `NetworkClient`ti `NetworkInterface`ke ózgerttik. Bul bizlerge tómendegi múmkinshiliklerdi beredi:
+1. Keleshekte `NetworkClient` ózgeretuǵın bolıp qalsa (máselen tezlew isleytuǵın kitapxana shıǵıp, soǵan ótiwge qarar qılınsa), ol biziń `Person` klassımızǵa tásir etpeydi, sebebi `NetworkInterface`ti implement qılatuǵın qálegen klasstı bersek boladı konstruktorǵa. 
+2. Test ushın hám úlken payda, endi test ushın `NetworkInterface`ti implement qılatuǵın bólek klass jaratıp alsaq boladı, máselen mınanday:
+```java
+public class TestNetworkClient implements NetworkInterface {
+    
+    @Override
+    public HashMap<Integer, String> sendPostRequest(String url, String urlParameters) {
+        HashMap<Integer, String> result = new HashMap<>(1);
+        result.put(200, "success");
+        return result;
+    }
+}
+```
+Bul jerde biz tek kútilgen juwaptı qaytarıp atırmız. Test waqtında konstruktorǵa `TestNetworkClient` obyektin beremiz, sonıń menen test waqtında tez juwaptı ala alamız, tarmaq baylanıs jasamay-aq.
+
+Test ushın bólek klass jaratıw jaqsı, hár bir test qılınatuǵın klass ushın bólek klass jaratıp otırıw kóp waqıttı talap etedi hám olardıń barlıǵın keleshekte qollaw qıyın bolıwı múmkin. Sonıń ushın `unit testing`de `mock` degen túsinik bar hám ol usınday jaǵdaylardı jeńilletiw ushın mólsherlengen.
+
