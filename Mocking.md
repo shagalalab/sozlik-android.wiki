@@ -121,10 +121,7 @@ class Person {
         return firstName + " " + lastName;
     }
     
-    boolean save() {
-        String url = "http://www.mocky.io/v2/5aa324543100004e0026e1e7";
-        String parameters = "first_name=" + firstName + "&last_name=" + lastName;
-        
+    boolean save(String url, String parameters) {
         HashMap<Integer, String> result = client.sendPostRequest(url, parameters);
         int responseCode = (int) result.keySet().toArray()[0];
         return responseCode == 200 && result.get(responseCode).contains("success");
@@ -135,7 +132,7 @@ class Person {
 Endi ádewir jaqsılandı, `NetworkClient` konstruktor arqalı beriledi, yaǵnıy klasstıń islewi ushın kerekli bolǵan barlıq obyektler "sırttan" berilmekte. Biraq elege shekem biz `NetworkClient`tiń aniq bir implementaciyasına qaramlı bolıp atırmız. Keleshekte tarmaq penen islewshi klassımız ózgeretuǵın bolsa, onda oǵan qaramlı klasslardıń barlıǵı ózgeriwi kerek boladı, al bul bolsa qálemegen hádiyse. Sonıń ushın ilajı barınsha biz `NetworkClient`ti ulıwmalastırıwımız kerek boladı. Javada bul maqset ushın `interface`ler bar, interfeys bul kontrakt yamasa kelisim rolin atqaradı. Yaǵnıy, bir interfeys jaratamız hám sol interfeyste kórsetilgen shártlerdi bejeremen degen klass onı `implement` qıladı. Sol ushın biz bólek interfeys jaratamız hám onı `NetworkInterface` dep qoyayıq:
 ```java
 interface NetworkInterface {
-    HashMap<Integer, String> sendPostRequest(String url, String urlParameters);
+    HashMap<Integer, String> sendPostRequest(String url, String parameters);
 }
 ```
 Endi biziń `NetworkClient`imizdi usı interfeystiń kontraktın bejeretuǵın qılamız, sonda tómendegishe variantqa ózgeredi:
@@ -143,7 +140,7 @@ Endi biziń `NetworkClient`imizdi usı interfeystiń kontraktın bejeretuǵın q
 class NetworkClient implements NetworkInterface {
     
     @Override
-    public HashMap<Integer, String> sendPostRequest(String url, String urlParameters) {
+    public HashMap<Integer, String> sendPostRequest(String url, String parameters) {
         ... // metodtıń ishki kórinisi ózgermedi
     }
 }
@@ -178,7 +175,21 @@ public class TestNetworkClient implements NetworkInterface {
     }
 }
 ```
-Bul jerde biz tek kútilgen juwaptı qaytarıp atırmız. Test waqtında konstruktorǵa `TestNetworkClient` obyektin beremiz, sonıń menen test waqtında tez juwaptı ala alamız, tarmaq baylanıs jasamay-aq.
+Bul jerde biz tek kútilgen juwaptı qaytarıp atırmız. Test waqtında konstruktorǵa `TestNetworkClient` obyektin beremiz, sonıń menen test waqtında tez juwaptı ala alamız, tarmaq baylanıs jasamay-aq. Sonda testimiz tómendegi kóriniske iye boladı:
+```java
+@Test
+public void testSaveSuccess() {
+    Person person = new Person("User", "Passwordovich", new TestNetworkClient());
+    boolean result = person.save("someUrl", "someParams");
+    assertTrue(result);
+}
+```
 
-Test ushın bólek klass jaratıw jaqsı, hár bir test qılınatuǵın klass ushın bólek klass jaratıp otırıw kóp waqıttı talap etedi hám olardıń barlıǵın keleshekte qollaw qıyın bolıwı múmkin. Sonıń ushın `unit testing`de `mock` degen túsinik bar hám ol usınday jaǵdaylardı jeńilletiw ushın mólsherlengen.
+Test ushın bólek klass jaratıw jaqsı, biraq hár bir test qılınatuǵın klass ushın bólek klass jaratıp otırıw kóp waqıttı talap etedi hám olardıń barlıǵın keleshekte qollaw qıyın bolıwı múmkin. Sonıń ushın `unit testing`de `mocking` degen túsinik bar hám ol usınday jaǵdaylardı jeńilletiw ushın mólsherlengen.
 
+Ápiwayı til menen aytqanda, `mock` qılıw degenimiz bul bir obyekttiń is-háreketlerin simulyaciya qılıw. Ádette bul unit testlerde ǵárezli obyektlerdiń háreketlerin simulyaciya qılıwda keń qollanıladı. Java'da `mock`lar menen islew ushın keń tarqalǵan [Mockito](http://site.mockito.org/) degen kitapxana bar, bizde test ushın onnan paydalanamız.
+
+Mısal retinde joqarıdaǵı `Person` klassımızdıń testine `mock`lardı qollap baslayıq. 
+```java
+
+```
