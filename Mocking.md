@@ -189,7 +189,36 @@ Test ushın bólek klass jaratıw jaqsı, biraq hár bir test qılınatuǵın kl
 
 Ápiwayı til menen aytqanda, `mock` qılıw degenimiz bul bir obyekttiń is-háreketlerin simulyaciya qılıw. Ádette bul unit testlerde ǵárezli obyektlerdiń háreketlerin simulyaciya qılıwda keń qollanıladı. Java'da `mock`lar menen islew ushın keń tarqalǵan [Mockito](http://site.mockito.org/) degen kitapxana bar, bizde test ushın onnan paydalanamız.
 
-Mısal retinde joqarıdaǵı `Person` klassımızdıń testine `mock`lardı qollap baslayıq. 
+Mısal retinde joqarıdaǵı `Person` klassımızdıń testlerine `mock`lardı qollap baslayıq. 
 ```java
+import org.junit.Before;
+import org.junit.Test;
 
+import static org.junit.Assert.*;
+import static org.mockito.Mockito.mock;
+
+public class PersonTest {
+    private NetworkInterface networkClientMock;
+    private HashMap<Integer, String> networkResult = new HashMap<>(1);
+    private Person person;
+    
+    @Before
+    public void setUp() throws Exception {
+        networkClientMock = mock(NetworkInterface.class);
+        person = new Person("User", "Passwordovich", networkClientMock);
+    }
+    
+    @Test
+    public void testPersonName() {
+        assertEquals("User Passwordovich", person.getDisplayName());
+        assertNotEquals("Admin Qwertyevich", person.getDisplayName());
+    }
+    
+    //...
+    
+}
 ```
+JUnit'te `Before` degen annotaciya bar, ol hár bir test metodı bejeriliwinen aldın shaqırıladı. `Before`da ádette testler ushın kerek bolǵan obyektler jaratıladı. Joqarıda mısalımızda, `testPersonName` metodınıń islewi ushın `Person` obyekti jaratılǵan bolıwı kerek hám onı `@Before` menen belgilengen metodta jaratamız (bul jerde metod atı rol oynamaydı, qálegen atama bolıwı múmkin, sebebi kompilyator onı annotaciya boyınsha izlep tabadı). 
+
+Endi birinshi `mock` obyektimizdi jaratsaq. `setUp()` metodına itibar bergen bolsańız, `networkClientMock` ózgeriwshisin `mock` obyekt qılıp jaratıp atırmız. Onıń ushın `Mockito` kitapxanasındaǵı `mock` metodın shaqıramız hám oǵan klass túrin jiberemiz. Sol berilgen klass túrine qarap `mock` obyekti jaratıladı.
+
