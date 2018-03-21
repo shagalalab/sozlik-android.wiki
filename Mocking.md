@@ -215,10 +215,106 @@ public class PersonTest {
     }
     
     //...
-    
 }
 ```
+
+## `@Before` hám `when`
+
 JUnit'te `Before` degen annotaciya bar, ol hár bir test metodı bejeriliwinen aldın shaqırıladı. `Before`da ádette testler ushın kerek bolǵan obyektler jaratıladı. Joqarıda mısalımızda, `testPersonName` metodınıń islewi ushın `Person` obyekti jaratılǵan bolıwı kerek hám onı `@Before` menen belgilengen metodta jaratamız (bul jerde metod atı rol oynamaydı, qálegen atama bolıwı múmkin, sebebi kompilyator onı annotaciya boyınsha izlep tabadı). 
 
 Endi birinshi `mock` obyektimizdi jaratsaq. `setUp()` metodına itibar bergen bolsańız, `networkClientMock` ózgeriwshisin `mock` obyekt qılıp jaratıp atırmız. Onıń ushın `Mockito` kitapxanasındaǵı `mock` metodın shaqıramız hám oǵan klass túrin jiberemiz. Sol berilgen klass túrine qarap `mock` obyekti jaratıladı.
 
+Endi `save` metodınıń tabıslı tamamlanǵan variantına test jazıp kóreyik hám ol tómendegishe boladı:
+```java
+@Test
+public void testSaveSuccess() {
+    networkResult.put(200, "success");
+    when(networkClientMock.sendPostRequest("someUrl", "someParams")).thenReturn(networkResult);
+    boolean result = person.save("someUrl", "someParams");
+    assertTrue(result);
+}
+```
+Bul jerde eń áhmiyetli metod `when(xxx.yyy()).thenReturn(zzz)` esaplanadı. Yaǵnıy bul jerde biz test frameworkke aytıp atırmız, `xxx` ózgeriwshisiniń `yyy()` metodı shaqırılǵanda, `zzz` ózgeriwshisin qaytar (este tutıń `when` tek mocklar menen isleydi). `mock` obyektlerdiń eń "kúshli" jeri usında, biz oǵan `when` arqalı biz qálegen nátiyje qaytarǵıza alamız. Sonda bizler aytıp atırmız, eger keleshekte `networkClientMock.sendPostRequest("someUrl", "someParams")` metodı shaqırılsa, onda `networkResult` ózgeriwshisin qaytar dep (`networkResult`ti tabıslı nátiyje qaytaratuǵın qılıp birinshi qatarda tayarlap qoyǵanbız). Endigi qatarında `person.save("someUrl", "someParams")` metodınınıń tómendegi qatarına kelgende: 
+```java
+HashMap<Integer, String> result = client.sendPostRequest(url, parameters);
+```
+bizlerdiń mock iske túsedi (sebebi biz bul `mock`tı konstruktor arqalı bergenbiz) hám `when` de jazıp edik, eger `sendPostRequest` shaqırılsa, onda bizler tayarlap qoyǵan `networkResult` ózgeriwshisin qaytar dep. Nátiyjede, `save` metodı true qaytaradı hám testimiz tabıslı boladı.
+
+Ádette test jazǵan waqıtta ilaji barınsha barlıq bolıwı múmkin nátiyjelerdi tekserip kóriw kerek. Durıs, kóbinese tabıslı variantti qaplawımız kópshilik jaǵdaylarda jetkilikli bolıwı múmkin, biraq sistemanıń islewine 100% isenim bolıwı ushın barlıq bolıwı múmkin nátiyjelerdi kórip shıqqan jaqsı. Bizlerdiń `save` metodımız `boolean` qaytarǵanı ushın, biz true/false variantlardıń ekewinde kórip shıǵıwımız kerek. `true` ushın test aldın jazǵan bolsaq, endi `false` ushın jazayıq hám ol tómendegishe boladı:
+```java
+@Test
+public void testSaveFailure() {
+    networkResult.put(400, "failure");
+    when(networkClientMock.sendPostRequest("someUrl", "someParams")).thenReturn(networkResult);
+    boolean result = person.save("someUrl", "someParams");
+    assertFalse(result);
+}
+```
+Itibar beriń, bul aqırǵı jazǵan testimiz aldınǵısınan nesi menen parıqlanadı? Durıs, tek `networkResult`tıń ózgeshiligi menen. `mock`lardıń ústin jeri usıda, testimiz ózgermedi, tek qaytaratuǵın nátiyjeni ózgertemiz hám testimiz basqa natiyjeni tekseriw ushın qollansaq boladı.
+
+## `verify` metodı
+Kútilmegende biziń jazǵan baǵdarlamamız ushın `logging` (`log`lardı saqlaw) múmkinshiligin qosıw kerek bolıp qaldı. Bizge tek tayar interfeys berildi hám sol interfeys boyınsha islew soraldı. Interfeys tómendegishe kóriniske iye:
+```java
+public interface LogInterface {
+    void log(String message);
+}
+```
+`log` metodın bizler `Person` klassınıń `save` metodında qollanıwımız kerek. Bizlerden url hám parametrlerdi log qılıw soraldı. `Person` klassınıń konstruktorı tómendegishe ózgeredi:
+```java
+...
+private NetworkInterface client;
+private LogInterface logger;
+
+Person(String firstName, String lastName, NetworkInterface client) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.client = client;
+    this.logger = logger;
+}
+
+...
+```
+`save` metodımız bolsa tómendegi kóriniske keledi:
+```java
+boolean save(String url, String parameters) {
+    logger.log("url = " + url + ", parameters: " + parameters);
+    HashMap<Integer, String> result = client.sendPostRequest(url, parameters);
+    int responseCode = (int) result.keySet().toArray()[0];
+    return responseCode == 200 && result.get(responseCode).contains("success");
+}
+```
+Itibar bergen bolsańız, birinshi qatarda jańa `logger` ózgeriwshisiniń `log` metodın shaqırǵanbız. Qoyılǵan shártti bejerdik, biraq bul jańa qosılǵan qatardı endi qalay testimizde teksersek boladı degen soraw tuwılıwı tábiyiy. Aldın paydalanǵan `when` metodı bul ret bizge tuwrı kelmeydi, sebebi `log` metodı hesh qanday nátiyje qaytarmaydı (`void`). Bunday jaǵdaylar ushın JUnitte `verify` metodı bar, ol ádette bizge kerek bolǵan metod shaqırılǵan/shaqırılmaǵanlıǵın tekseriwge járdem beredi. Endi testimiz mınanday bolıp ózgeredi:
+```java
+...
+private LogInterface loggerMock;
+
+@Before
+public void setUp() throws Exception {
+    networkClientMock = mock(NetworkInterface.class);
+    loggerMock = mock(LogInterface.class);
+    person = new Person("User", "Passwordovich", networkClientMock, loggerMock);
+}
+
+...
+
+@Test
+public void testSaveSuccess() {
+    networkResult.put(200, "success");
+    when(networkClientMock.sendPostRequest("someUrl", "someParams")).thenReturn(networkResult);
+    boolean result = person.save("someUrl", "someParams");
+    verify(loggerMock, times(1)).log("url = someUrl, parameters = someParams");
+    assertTrue(result);
+}
+
+...
+```
+`testSaveSuccess` metodına itibar qaratqan bolsańız, tómendegi qatar qosılǵan:
+```java
+verify(loggerMock, times(1)).log("url = someUrl, parameters = someParams");
+```
+`verify`diń islew principin tómendegishe túsindirsek boladı: `loggerMock`tıń `log` metodınıń (`"url = someUrl, parameters = someParams"` parametri menen) bir ret (`times(1)`) shaqırılǵanın tekser. Bul jerde `times()` metodıne neshe ret shaqırılǵanı kórsetiwshi sandı beremiz, eger `times(2)` desek 2 ret shaqırılǵanın tekseredi, ulıwma metod shaqırılmawı kerek bolsa, onda `times(0)` (geybir jaǵdaylarda bunday shárt qoyıwǵada tuwrı keledi testlerde, ásirese dım quramalı logika bolsa).
+
+## Juwmaq
+Bul maqalada biz unit testler haqqında túsinik aldıq. Baǵdarlama jaratqanda, úlkengen sayın ondaǵı funkciyalardı baqlap barıw qıyın bolıp baraberedi, sonıń ushın testler jazıw júdá hám áhmiyetli. Testler jazılǵan bolsa, baǵdarlamashılar hám biymálel boladı, sebebi bir jerde qátelik jiberilse, test dawamında bul qátelik "uslanadı", sonday-aq baǵdarlamashılarǵa erkinlik beredi, sebebi endi bul funkciyanı ózgertsem basqa jerdi "qulatıp" jibermeyme degen qorqıwlar azayadı. Unit testti qálegen baǵdarlamaǵa jazıp ketiw qıyın, onıń ushın baǵdarlama `single responsibility` principin kózde tutıp islengen bolıwı kerek, yaǵnıy hár bir klass hám metod tek ǵana bir bólek funkciyaǵa juwap beriw kerek, sonda ǵana unit testler jazıw qolay boladı. 
+
+Maqalada kórsetilgen kodlardıń aqırǵı variantı [mına](https://gist.github.com/atabekm/ad7fce3060d9396853ec6fbf0971cbfd) jerde jaylasqan.
