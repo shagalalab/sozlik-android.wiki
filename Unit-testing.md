@@ -391,4 +391,4 @@ Bul maqalada biz unit testler haqqında túsinik aldıq. Baǵdarlama jaratqanda,
 
 Maqalada kórsetilgen kodlardıń aqırǵı variantı [mına](https://gist.github.com/atabekm/ad7fce3060d9396853ec6fbf0971cbfd) jerde jaylasqan.
 
-Unit testke real mısal retinde [MisalAndroidMVP](https://github.com/shagalalab/MisalAndroidMVP) proektinde jazılǵan testlerdi qarasańız boladı.
+Unit testke real mısal retinde [MisalAndroidMVP](https://github.com/shagalalab/MisalAndroidMVP/tree/master/app/src/test/java/com/example/misalandroidmvp) proektinde jazılǵan testlerdi qarasańız boladı.
