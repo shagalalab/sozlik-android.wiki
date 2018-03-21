@@ -390,3 +390,5 @@ verify(loggerMock, times(1)).log("url = someUrl, parameters = someParams");
 Bul maqalada biz unit testler haqqında túsinik aldıq. Baǵdarlama jaratqanda, úlkengen sayın ondaǵı funkciyalardı baqlap barıw qıyın bolıp baraberedi, sonıń ushın testler jazıw júdá hám áhmiyetli. Testler jazılǵan bolsa, baǵdarlamashılar hám biymálel boladı, sebebi bir jerde qátelik jiberilse, test dawamında bul qátelik "uslanadı", sonday-aq baǵdarlamashılarǵa erkinlik beredi, sebebi endi bul funkciyanı ózgertsem basqa jerdi "qulatıp" jibermeyme degen qorqıwlar azayadı. Unit testti qálegen baǵdarlamaǵa jazıp ketiw qıyın, onıń ushın baǵdarlama `single responsibility` principin kózde tutıp islengen bolıwı kerek, yaǵnıy hár bir klass hám metod tek ǵana bir bólek funkciyaǵa juwap beriw kerek, sonda ǵana unit testler jazıw qolay boladı. 
 
 Maqalada kórsetilgen kodlardıń aqırǵı variantı [mına](https://gist.github.com/atabekm/ad7fce3060d9396853ec6fbf0971cbfd) jerde jaylasqan.
+
+Unit testke real mısal retinde [MisalAndroidMVP](https://github.com/shagalalab/MisalAndroidMVP) proektinde jazılǵan testlerdi qarasańız boladı.
